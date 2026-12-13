@@ -1,5 +1,3 @@
-def call(String ProjectName, String ImageTag, String DockerHubUser){
-  echo "Building the docker image"
+def call(String ProjectName, String ImageTag, String DockerHubUser) {
   sh "docker build -t ${DockerHubUser}/${ProjectName}:${ImageTag} ."
-  echo "Successfully created image"
 }
