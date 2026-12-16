@@ -1,5 +1,13 @@
+
 def call(String SonarQubeApi, String ProjectName, String ProjectKey) {
+    def scannerHome = tool 'Sonar'
+
     withSonarQubeEnv("${SonarQubeApi}") {
-        sh "$sonar_Home/bin/sonar-scanner -DSonar.projectName=${ProjectName} -DSonar.projectKey=${ProjectKey} -X"
+        sh """
+            ${scannerHome}/bin/sonar-scanner \
+            -Dsonar.projectName=${ProjectName} \
+            -Dsonar.projectKey=${ProjectKey} \
+            -X
+        """
     }
 }
